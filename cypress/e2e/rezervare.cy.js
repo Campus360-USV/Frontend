@@ -40,8 +40,8 @@ describe('Campus360 – teste E2E student', () => {
     cy.get('select').first().select(1)                        // primul laborator din listă
     cy.get('input[type="date"]').clear().type(data)
     cy.get('input[type="number"]').type('{selectall}5')
-    cy.get('input[type="time"]').eq(0).clear().type(start)
-    cy.get('input[type="time"]').eq(1).clear().type(sfarsit)
+    cy.get('select[name="ora_inceput"]').select(start)
+    cy.get('select[name="ora_sfarsit"]').select(sfarsit)
     cy.get('textarea').type(scop)
     cy.get('input[type="checkbox"]').check()
 
