@@ -2,7 +2,7 @@ import axios from 'axios';
 export const api=axios.create({baseURL:import.meta.env.VITE_API_URL||'/api',timeout:12000});
 api.interceptors.request.use(config=>{const token=sessionStorage.getItem('rrm-token');if(token)config.headers.Authorization=`Bearer ${token}`;return config;});
 export const auth={login:(email,parola)=>api.post('/login',{email,parola}).then(r=>r.data)};
-export const labs={list:()=>api.get('/laboratoare').then(r=>r.data),detail:id=>api.get(`/laboratoare/${encodeURIComponent(id)}`).then(r=>r.data)};
+export const labs={list:()=>api.get('/laboratoare').then(r=>r.data),detail:id=>api.get(`/laboratoare/${encodeURIComponent(id)}`).then(r=>r.data),create:data=>api.post('/laboratoare',data).then(r=>r.data),remove:id=>api.delete(`/laboratoare/${encodeURIComponent(id)}`).then(r=>r.data)};
 export const equipment={list:()=>api.get('/echipamente').then(r=>r.data),create:data=>api.post('/echipamente',data).then(r=>r.data),update:(id,data)=>api.put(`/echipamente/${id}`,data).then(r=>r.data),remove:id=>api.delete(`/echipamente/${id}`).then(r=>r.data)};
 // These routes depend on the backend reservation/admin PRs being merged and may differ in naming.
 export const reservations={list:()=>api.get('/rezervari').then(r=>r.data),create:data=>api.post('/rezervari',data).then(r=>r.data),remove:id=>api.delete(`/rezervari/${id}`).then(r=>r.data),approve:id=>api.put(`/rezervari/${id}/aproba`).then(r=>r.data),reject:(id,motiv)=>api.put(`/rezervari/${id}/respinge`,{motiv}).then(r=>r.data),
